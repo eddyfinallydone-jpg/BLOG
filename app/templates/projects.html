@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects - Eddy's Blog{% endblock %}
+
+{% block content %}
+    <h1>My Projects</h1>
+    
+    <ul>
+        {% for project in projects %}
+        <li>
+            <a href="{{ project.url }}" target="_blank">
+                <strong>{{ project.name }}</strong> - {{ project.desc }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    
+    {% if projects|length == 0 %}
+        <p>暂时没有项目展示。</p>
+    {% endif %}
+
+{% endblock %}
